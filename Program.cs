@@ -1,4 +1,5 @@
-﻿﻿using NLog;
+﻿﻿using Microsoft.IdentityModel.Tokens;
+using NLog;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
@@ -28,7 +29,7 @@ while (menu)
     // Display all Blogs from the database
     var query = db.Blogs.OrderBy(b => b.Name);
 
-    Console.WriteLine("All blogs in the database:");
+    Console.WriteLine("\nAll blogs in the database:");
     foreach (var item in query)
     {
       Console.WriteLine(item.Name);
@@ -37,7 +38,7 @@ while (menu)
   else if (menuChoice == "2")
   {
     // Create and save a new Blog
-    Console.Write("Enter a name for a new Blog: ");
+    Console.Write("\nEnter a name for a new Blog: ");
     var name = Console.ReadLine();
 
     var blog = new Blog { Name = name };
@@ -45,6 +46,34 @@ while (menu)
 
     db.AddBlog(blog);
     logger.Info("Blog added - {name}", name);
+  }
+  else if (menuChoice == "3")
+  {
+    string? blogChoice = "";
+    while (!db.Blogs.Any(c => c.Name == blogChoice))
+    {
+      Console.WriteLine("Enter blog name:");
+      blogChoice = Console.ReadLine();
+    }
+
+    var selectedBlog = db.Blogs.First(c => c.Name == blogChoice);
+
+    var post = new Post { BlogId = selectedBlog.BlogId, Blog = selectedBlog };
+
+    while (post.Title.IsNullOrEmpty())
+    {
+      Console.WriteLine("\nEnter post title: ");
+      post.Title = Console.ReadLine();
+    }
+
+    while (post.Content.IsNullOrEmpty())
+    {
+      Console.WriteLine("\nEnter post content: ");
+      post.Content = Console.ReadLine();
+    }
+
+    db.AddPost(post);
+    logger.Info($"Post added {post.Title}");
   }
   else
   {
