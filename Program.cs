@@ -26,15 +26,13 @@ while (menu)
   string? menuChoice = Console.ReadLine();
   if (menuChoice == "1")
   {
-    int counter = 0;
     // Display all Blogs from the database
-    var query = db.Blogs.OrderBy(b => b.Name);
+    var query = db.Blogs.OrderBy(b => b.BlogId);
 
     Console.WriteLine("\nAll blogs in the database:");
     foreach (var item in query)
     {
-      counter++;
-      Console.WriteLine($"{counter}) {item.Name}");
+      Console.WriteLine($"{item.BlogId}) {item.Name}");
     }
     Console.WriteLine("");
   }
@@ -71,7 +69,8 @@ while (menu)
       if (int.TryParse(selection, out blogChoice))
       {
         blogChoice = Convert.ToInt32(selection);
-      } else
+      }
+      else
       {
         Console.WriteLine("\nPlease enter an integer to continue");
       }
@@ -109,6 +108,72 @@ while (menu)
 
     db.AddPost(post);
     logger.Info($"Post added {post.Title}");
+  }
+  else if (menuChoice == "4")
+  {
+    var query = db.Blogs.OrderBy(b => b.BlogId);
+
+    Console.WriteLine("\n0)All posts in the database");
+    foreach (var item in query)
+    {
+      Console.WriteLine($"{item.BlogId}) {item.Name}");
+    }
+    Console.WriteLine("");
+
+    int blogChoice = -1;
+    string? selection;
+    while (blogChoice != 0 && !db.Blogs.Any(c => c.BlogId == blogChoice))
+    {
+      Console.WriteLine("\nEnter blog Id:");
+      selection = Console.ReadLine();
+
+      if (int.TryParse(selection, out blogChoice))
+      {
+        blogChoice = Convert.ToInt32(selection);
+      }
+      else
+      {
+        Console.WriteLine("\nPlease enter an integer to continue");
+      }
+
+
+      if (blogChoice != 0 && !db.Blogs.Any(c => c.BlogId == blogChoice))
+      {
+        Console.WriteLine("\nBlog does not exist");
+      }
+    }
+
+    if (blogChoice == 0)
+    {
+      var posts = db.Posts.OrderBy(c => c.Title);
+
+      foreach (var post in posts)
+      {
+        if (!post.Blog.Name.IsNullOrEmpty())
+        {
+          Console.WriteLine(post.Blog.Name);
+        }
+        Console.WriteLine(post.Title);
+        Console.WriteLine(post.Content);
+        Console.WriteLine();
+      }
+    }
+    else
+    {
+      var blog = db.Blogs.First(c => c.BlogId == blogChoice);
+      var posts = db.Posts.Where(c => c.BlogId == blogChoice).OrderBy(c => c.Title);
+
+      Console.WriteLine(blog.Name);
+
+      foreach (var post in posts)
+      {
+        Console.WriteLine(post.Title);
+        Console.WriteLine(post.Content);
+      }
+
+    }
+
+
   }
   else
   {
