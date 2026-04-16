@@ -29,10 +29,18 @@ while (menu)
     // Display all Blogs from the database
     var query = db.Blogs.OrderBy(b => b.BlogId);
 
-    Console.WriteLine("\nAll blogs in the database:");
-    foreach (var item in query)
+    if (!query.Any())
     {
-      Console.WriteLine($"{item.BlogId}) {item.Name}");
+      Console.WriteLine("\nNo Blogs in database");
+    }
+    else
+    {
+
+      Console.WriteLine("\nAll blogs in the database:");
+      foreach (var item in query)
+      {
+        Console.WriteLine($"{item.BlogId}) {item.Name}");
+      }
     }
     Console.WriteLine("");
   }
@@ -62,6 +70,17 @@ while (menu)
   {
     int blogChoice = -1;
     string? selection;
+
+    var query = db.Blogs.OrderBy(b => b.BlogId);
+
+    Console.WriteLine("\nBlog Options: ");
+    foreach (var item in query)
+    {
+      Console.WriteLine($"{item.BlogId}) {item.Name}");
+    }
+    Console.WriteLine("");
+
+
     while (!db.Blogs.Any(c => c.BlogId == blogChoice))
     {
       Console.WriteLine("\nEnter blog Id:");
@@ -100,11 +119,8 @@ while (menu)
       }
     }
 
-    while (post.Content.IsNullOrEmpty())
-    {
-      Console.WriteLine("\nEnter post content: ");
-      post.Content = Console.ReadLine();
-    }
+    Console.WriteLine("\nEnter post content: ");
+    post.Content = Console.ReadLine();
 
     db.AddPost(post);
     logger.Info($"Post added {post.Title}");
