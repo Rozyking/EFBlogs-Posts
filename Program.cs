@@ -42,8 +42,9 @@ while (menu)
   {
     // Create and save a new Blog
     string? name = "";
-    
-    while(name.IsNullOrEmpty()){
+
+    while (name.IsNullOrEmpty())
+    {
       Console.Write("\nEnter a name for a new Blog: ");
       name = Console.ReadLine();
       if (name.IsNullOrEmpty())
@@ -60,14 +61,29 @@ while (menu)
   }
   else if (menuChoice == "3")
   {
-    string? blogChoice = "";
-    while (!db.Blogs.Any(c => c.Name == blogChoice))
+    int blogChoice = -1;
+    string? selection;
+    while (!db.Blogs.Any(c => c.BlogId == blogChoice))
     {
-      Console.WriteLine("Enter blog name:");
-      blogChoice = Console.ReadLine();
+      Console.WriteLine("\nEnter blog Id:");
+      selection = Console.ReadLine();
+
+      if (int.TryParse(selection, out blogChoice))
+      {
+        blogChoice = Convert.ToInt32(selection);
+      } else
+      {
+        Console.WriteLine("\nPlease enter an integer to continue");
+      }
+
+
+      if (!db.Blogs.Any(c => c.BlogId == blogChoice))
+      {
+        Console.WriteLine("\nBlog does not exist");
+      }
     }
 
-    var selectedBlog = db.Blogs.First(c => c.Name == blogChoice);
+    var selectedBlog = db.Blogs.First(c => c.BlogId == blogChoice);
 
     var post = new Post { BlogId = selectedBlog.BlogId, Blog = selectedBlog };
 
@@ -75,12 +91,20 @@ while (menu)
     {
       Console.WriteLine("\nEnter post title: ");
       post.Title = Console.ReadLine();
+      if (post.Title.IsNullOrEmpty())
+      {
+        Console.WriteLine("\nInvalid title");
+      }
     }
 
     while (post.Content.IsNullOrEmpty())
     {
       Console.WriteLine("\nEnter post content: ");
       post.Content = Console.ReadLine();
+      if (post.Content.IsNullOrEmpty())
+      {
+        Console.WriteLine("\nInvalid content");
+      }
     }
 
     db.AddPost(post);
