@@ -38,11 +38,19 @@ while (menu)
   else if (menuChoice == "2")
   {
     // Create and save a new Blog
-    Console.Write("\nEnter a name for a new Blog: ");
-    var name = Console.ReadLine();
+    string name = "";
+    
+    while(name.IsNullOrEmpty()){
+      Console.Write("\nEnter a name for a new Blog: ");
+      name = Console.ReadLine();
+      if (name.IsNullOrEmpty())
+      {
+        Console.WriteLine($"\nInvalid Blog name {name}");
+      }
+
+    }
 
     var blog = new Blog { Name = name };
-
 
     db.AddBlog(blog);
     logger.Info("Blog added - {name}", name);
