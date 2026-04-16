@@ -26,19 +26,22 @@ while (menu)
   string? menuChoice = Console.ReadLine();
   if (menuChoice == "1")
   {
+    int counter = 0;
     // Display all Blogs from the database
     var query = db.Blogs.OrderBy(b => b.Name);
 
     Console.WriteLine("\nAll blogs in the database:");
     foreach (var item in query)
     {
-      Console.WriteLine(item.Name);
+      counter++;
+      Console.WriteLine($"{counter}) {item.Name}");
     }
+    Console.WriteLine("");
   }
   else if (menuChoice == "2")
   {
     // Create and save a new Blog
-    string name = "";
+    string? name = "";
     
     while(name.IsNullOrEmpty()){
       Console.Write("\nEnter a name for a new Blog: ");
