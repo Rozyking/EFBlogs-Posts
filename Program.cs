@@ -47,6 +47,7 @@ while (menu)
       name = Console.ReadLine();
       if (name.IsNullOrEmpty())
       {
+        logger.Error("Blog name null or empty");
         Console.WriteLine($"\nInvalid Blog name {name}");
       }
 
@@ -72,12 +73,14 @@ while (menu)
       }
       else
       {
+        logger.Error("BlogId not an integer");
         Console.WriteLine("\nPlease enter an integer to continue");
       }
 
 
       if (!db.Blogs.Any(c => c.BlogId == blogChoice))
       {
+        logger.Error("BlogId not valid");
         Console.WriteLine("\nBlog does not exist");
       }
     }
@@ -92,6 +95,7 @@ while (menu)
       post.Title = Console.ReadLine();
       if (post.Title.IsNullOrEmpty())
       {
+        logger.Error("Post title null or empty");
         Console.WriteLine("\nInvalid title");
       }
     }
@@ -100,10 +104,6 @@ while (menu)
     {
       Console.WriteLine("\nEnter post content: ");
       post.Content = Console.ReadLine();
-      if (post.Content.IsNullOrEmpty())
-      {
-        Console.WriteLine("\nInvalid content");
-      }
     }
 
     db.AddPost(post);
@@ -133,12 +133,14 @@ while (menu)
       }
       else
       {
+        logger.Error("Value entered is not an integer");
         Console.WriteLine("\nPlease enter an integer to continue");
       }
 
 
       if (blogChoice != 0 && !db.Blogs.Any(c => c.BlogId == blogChoice))
       {
+        logger.Error("BlogId does not exist");
         Console.WriteLine("\nBlog does not exist");
       }
     }
@@ -149,12 +151,12 @@ while (menu)
 
       foreach (var post in posts)
       {
-        if (!post.Blog.Name.IsNullOrEmpty())
+        if (post.Blog != null && !string.IsNullOrEmpty(post.Blog.Name))
         {
-          Console.WriteLine(post.Blog.Name);
+          Console.WriteLine($"Blog: {post.Blog.Name}");
         }
-        Console.WriteLine(post.Title);
-        Console.WriteLine(post.Content);
+        Console.WriteLine($"Title: {post.Title}");
+        Console.WriteLine($"Content: {post.Content}");
         Console.WriteLine();
       }
     }
@@ -167,8 +169,8 @@ while (menu)
 
       foreach (var post in posts)
       {
-        Console.WriteLine(post.Title);
-        Console.WriteLine(post.Content);
+        Console.WriteLine($"Title: {post.Title}");
+        Console.WriteLine($"Content: {post.Content}");
       }
 
     }
