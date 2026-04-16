@@ -181,14 +181,14 @@ while (menu)
       var blog = db.Blogs.First(c => c.BlogId == blogChoice);
       var posts = db.Posts.Where(c => c.BlogId == blogChoice).OrderBy(c => c.Title);
 
-      Console.WriteLine(blog.Name);
+      Console.WriteLine($"\nBlog: {blog.Name}");
 
       foreach (var post in posts)
       {
-        Console.WriteLine($"Title: {post.Title}");
+        Console.WriteLine($"\nTitle: {post.Title}");
         Console.WriteLine($"Content: {post.Content}");
       }
-
+      Console.WriteLine("");
     }
 
 
